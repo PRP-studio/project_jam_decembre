@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dv5cnk38lca2o"]
+
+[ext_resource type="AudioStream" uid="uid://dlekivmgh4t1e" path="res://assets/musiques/song1_by_Sub_claire_from_pixabay.mp3" id="1_7wnc2"]
+[ext_resource type="Script" uid="uid://wljnqjblkugq" path="res://scripts/level_0.gd" id="1_rerym"]
+[ext_resource type="Script" uid="uid://bpq1aybusss4v" path="res://scripts/lecteur.gd" id="2_5uqbp"]
+[ext_resource type="Script" uid="uid://bxvs6bogghvpd" path="res://scripts/metronome.gd" id="4_uijja"]
+
+[node name="level_0" type="Node2D" unique_id=1309572775]
+script = ExtResource("1_rerym")
+
+[node name="lecteur" type="AudioStreamPlayer" parent="." unique_id=1764399904]
+stream = ExtResource("1_7wnc2")
+script = ExtResource("2_5uqbp")
+
+[node name="metronome" type="Node2D" parent="." unique_id=801420060]
+script = ExtResource("4_uijja")
+
+[connection signal="beat" from="metronome" to="." method="_on_metronome_beat"]
